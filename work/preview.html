@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHIFT — Aaron Gandi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 47% 35%,white,#eff0ec 55%,#d8dad6);color:#111316;font:700 12px Arial,sans-serif;min-height:100svh;overflow:hidden;--lime:#cf0;--pad:5vw}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:var(--pad);right:var(--pad);z-index:4}
+header{top:0;height:11svh;border-bottom:1px solid #1113}footer{bottom:0;height:9svh;border-top:1px solid #1113}
+header svg{width:116px} .meta,footer,small{font:600 11px 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.5px}
+header .meta{display:flex;gap:15px;align-items:center}.flags{width:40px;height:16px;background:conic-gradient(black 25%,transparent 0 50%,black 0 75%,transparent 0) 0 0/16px 16px}
+main{position:absolute;inset:11svh 0 9svh;isolation:isolate}
+#scene{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;z-index:1}#scene:active{cursor:grabbing}
+#shadow{position:absolute;top:93%;left:49%;width:min(40vw,43svh);height:5%;background:radial-gradient(ellipse,#1116,transparent 68%);filter:blur(8px);transform:translateX(-50%)}
+#track{position:absolute;left:50%;top:48%;width:min(49vw,72svh);transform:translate(-50%,-50%);z-index:-1}
+section{position:absolute;top:49%;transform:translateY(-50%);z-index:2}
+#info{left:var(--pad);width:27vw}#tools{right:var(--pad);width:175px}
+h1{margin:22px 0 20px;transform:skewX(-9deg);font:400 min(6.65vw,10.8svh)/.93 Impact,'Arial Narrow',sans-serif;letter-spacing:.003em}
+.tag{background:#111316;color:white;padding:6px 10px;display:inline-block}.tag:before{content:"";display:inline-block;width:7px;height:7px;background:#cf0;border-radius:50%;margin-right:9px}
+p{font:500 15px/1.45 Arial,sans-serif;margin:0 0 25px;max-width:223px}
+button{cursor:pointer;background:none;border:0;color:inherit;font:inherit;touch-action:manipulation}
+button:hover{background:#fff}button:focus-visible{outline:3px solid #386ade}
+.cta{color:white;background:#121418;border-radius:40px;font-weight:bold;display:inline-flex;align-items:center;gap:24px;padding:15px 21px;font-size:14px}
+.cta:hover{background:var(--lime);color:black}.cta b{font-size:21px;color:var(--lime)}.cta:hover b{color:black}
+#tools small{display:block;margin:0 0 13px}.line{border-top:1px solid #17191b40;display:flex;align-items:center;height:59px;justify-content:space-between}
+.line button{font:normal 24px Arial;border-radius:50%;width:40px;height:40px}.line span{font-size:14px}
+.line.locked span{background:var(--lime);padding:4px 7px;border-radius:4px}
+#reset{padding:10px 8px;font-size:13px;border-radius:24px}#hint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}#timer{display:none}body.play #timer{display:block;font:900 42px/1.1 monospace;margin-bottom:18px}
+#fallback{position:absolute;inset:3% 0 5%;margin:auto;height:90%;max-width:95%;object-fit:contain}
+@media(max-width:800px),(max-aspect-ratio:1/1){
+header{height:8svh}header svg{width:85px}header .meta,footer,small{font-size:9px;letter-spacing:1px}.flags{display:none}
+main{inset:8svh 0 7svh}#scene{height:66%}#track{width:min(84vw,50svh);top:33%}#shadow{top:60%;width:50vw}section{top:68%;transform:none}
+#info{width:53vw}#tools{width:34vw}h1{font-size:min(10vw,5.6svh);margin:1.2svh 0}.tag{padding:4px 7px}
+.line{height:5.7svh}.line span{font-size:12px}.line button{width:30px;height:32px}
+.cta{padding:9px 14px;gap:10px;font-size:12px}.cta b{font-size:15px}p{display:none}
+footer{height:7svh}#hint{position:static;transform:none;font-size:0}#hint:before{content:"DRAG TO SPIN";font-size:9px}#reset{font-size:11px;padding:6px 2px}
+body.play h1{display:none}body.play #timer{font-size:34px;margin:1.5svh 0}#fallback{height:58%;bottom:36%}}
+@media(max-height:520px) and (min-aspect-ratio:4/3){p{display:none}.line{height:42px}header svg{width:75px}#tools{width:146px}.cta{padding:9px 12px}.meta,footer{font-size:9px}}
+@media(max-width:800px){body.play #hint:before{content:"SWIPE BANDS"}} @supports not (font-stretch: condensed){h1{font-weight:900}} </style>
+<header>__LOGO__<div class="meta">Energy in motion <i class="flags"></i></div></header>
+<main>
+<svg id="track" viewBox="0 0 600 600"><g fill="none" stroke="#151812" stroke-opacity=".15"><circle cx="300" cy="300" r="273"/><circle cx="300" cy="300" r="237" stroke-dasharray="1 7" stroke-width="10"/></g><path d="M340 40A263 263 0 0 1 547 390" fill="none" stroke="#ccff00" stroke-width="24"/><path d="M255 559A263 263 0 0 1 46 232" fill="none" stroke="#ccff00" stroke-width="24"/><g stroke="#141514" stroke-width="2"><path d="M16 300h22m524 0h22M300 16v22m0 524v22"/></g></svg>
+<div id="shadow"></div><canvas id="scene" aria-label="SHIFT 3D model. Drag to turn or tilt. Use the band buttons to align the label."></canvas><img id="fallback" hidden alt="SHIFT product render">
+<section id="info"><small id="tag" class="tag">Series 01 / 330 ml</small><h1 id="title">ELECTRIC<br>LIME</h1><p id="desc">Turn the can to inspect the finish, or race to line up the label.</p><div id="timer"></div><button id="play" class="cta">Play 15s challenge <b>↗</b></button></section>
+<section id="tools"><small>Rotate bands</small><div id="buttons"></div><small id="status" role="status" style="margin-top:12px"></small></section></main>
+<footer><span>Aaron Gandi</span><span id="hint">↔ &nbsp; Drag to rotate</span><button id="reset">↺ &nbsp; Reset view</button></footer>
+<script>
+const $=id=>document.getElementById(id),canvas=$('scene'),gl=canvas.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:false});
+const model='__GLB__';
+let pitch=.19,yaw=-.12,roll=-.19,rings=[0,0,0],shown=[0,0,0],playing=false,end=0,frame=0,parts=[],ready=false;
+const step=Math.PI/3;
+function shader(type,code){
+ let s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+code);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s
+}
+async function init(){
+ if(!gl)throw Error('WebGL2 unavailable');
+ const bytes=Uint8Array.from(atob(model),c=>c.charCodeAt(0)),sz=new DataView(bytes.buffer).getUint32(12,true),j=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+sz))),offset=28+sz;
+ const prog=gl.createProgram();
+ gl.attachShader(prog,shader(gl.VERTEX_SHADER,'__VERT__'));
+ gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,'__FRAG__'));gl.linkProgram(prog);
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+ gl.useProgram(prog);
+ const view=i=>{const b=j.bufferViews[i];return bytes.subarray(offset+(b.byteOffset||0),offset+(b.byteOffset||0)+b.byteLength)};
+ const img=await createImageBitmap(new Blob([view(j.images[0].bufferView)],{type:'image/png'}));
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ for(const node of j.nodes){
+ const m=j.meshes[node.mesh].primitives[0],a=m.attributes,vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ for(const [i,k] of ['POSITION','NORMAL','TEXCOORD_0','INDEX'].entries()){
+ let id=i===3?m.indices:a[k];if(id===undefined)continue;
+ let acc=j.accessors[id],target=i===3?gl.ELEMENT_ARRAY_BUFFER:gl.ARRAY_BUFFER;
+ gl.bindBuffer(target,gl.createBuffer());gl.bufferData(target,view(acc.bufferView),gl.STATIC_DRAW);
+ if(i!==3){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i===2?2:3,gl.FLOAT,false,j.bufferViews[acc.bufferView].byteStride||0,acc.byteOffset||0)}
+ }
+ const band=/^(?:Sleeve|Dew) (\d)/.exec(node.name);
+ parts.push({vao,mat:m.material,band:band?+band[1]-1:-1,index:j.accessors[m.indices]});
+ }
+ parts.sort((a,b)=>(a.mat===2)-(b.mat===2));
+ const loc=n=>gl.getUniformLocation(prog,n),angle=loc('angle'),size=loc('size'),mat=loc('m');
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ function draw(){
+ frame=0;let more=false;const ratio=canvas.width/canvas.height;gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform2f(size,Math.min(1,.98*ratio)/ratio,Math.min(1,.98*ratio));
+ rings.forEach((r,i)=>{let rem=r*step-shown[i];if(Math.abs(rem)>.002){shown[i]+=rem*.25;more=true}else shown[i]=r*step});
+ for(const p of parts){gl.bindVertexArray(p.vao);gl.uniform3f(angle,pitch,yaw+(shown[p.band]||0),roll);gl.uniform1i(mat,p.mat);gl.drawElements(gl.TRIANGLES,p.index.count,p.index.componentType,p.index.byteOffset||0)}
+ if(more)schedule()
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
+ window.redraw=schedule;
+ new ResizeObserver(()=>{const d=Math.min(devicePixelRatio,2);canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;schedule()}).observe(canvas);
+ ready=true;update();schedule();
+}
+function update(){
+ let count=0;
+ rings.forEach((r,i)=>{const ok=r%6===0;if(ok)count++;document.querySelectorAll('.line')[i].classList.toggle('locked',ok&&playing)});
+ $('status').textContent=count+' / 3 aligned';
+ if(count===3&&playing)stop(true);
+ window.redraw?.()
+}
+function turn(i,d){if(!ready)return;if(playing&&performance.now()>=end){stop(false);return}rings[i]+=d;update()}
+;['Top','Middle','Base'].forEach((name,i)=>{
+ let line=document.createElement('div');line.className='line';line.innerHTML='<button aria-label="Turn '+name+' left">‹</button><span>'+name+'</span><button aria-label="Turn '+name+' right">›</button>';
+ line.firstChild.onclick=()=>turn(i,-1);line.lastChild.onclick=()=>turn(i,1);$('buttons').append(line)
+});
+let drag;
+canvas.onpointerdown=e=>{if(!ready)return;canvas.setPointerCapture(e.pointerId);let box=canvas.getBoundingClientRect();drag=[e.clientX,e.clientY,yaw,pitch,Math.max(0,Math.min(2,Math.floor(((e.clientY-box.top)/box.height-.15)/.7*3)))]};
+canvas.onpointermove=e=>{if(!drag||playing)return;yaw=drag[2]+(e.clientX-drag[0])*.012;pitch=Math.min(1.55,Math.max(-1.55,drag[3]-(e.clientY-drag[1])*.011));window.redraw()};
+canvas.onpointerup=e=>{if(drag&&playing&&Math.abs(e.clientX-drag[0])>15)turn(drag[4],Math.sign(e.clientX-drag[0]));drag=null};canvas.onpointercancel=()=>drag=null;
+function home(){pitch=.19;yaw=-.12;roll=-.19;rings=[0,0,0];shown=[0,0,0];playing=false;document.body.classList.remove('play');$('tag').textContent='Series 01 / 330 ml';$('title').innerHTML='ELECTRIC<br>LIME';$('desc').textContent='Turn the can to inspect the finish, or race to line up the label.';$('play').innerHTML='Play 15s challenge <b>↗</b>';$('hint').textContent='↔  Drag to rotate';update()}
+$('reset').onclick=home;
+function stop(win){
+ playing=false;document.body.classList.remove('play');$('title').innerHTML=win?'SHIFT<br>LOCKED':'TIME<br>UP';$('tag').textContent=win?'Aligned in '+(15-(end-performance.now())/1000).toFixed(2)+'s':'Try again';
+ $('desc').textContent=win?'All three bands are in position.':'Use the arrows to bring each letter back to the front.';$('play').innerHTML='Race again <b>↗</b>';$('hint').textContent='↔  Drag to rotate';if(win){roll=-.19;pitch=.19;yaw=-.12}window.redraw()
+}
+function tick(){if(!playing)return;let left=end-performance.now();$('timer').textContent=(Math.max(0,left)/1000).toFixed(2)+'s';if(left<=0)stop(false);else requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(!ready)return;if(playing){home();return}
+ pitch=.06;roll=yaw=0;shown=[0,0,0];rings=rings.map(()=>[1,2,-1,-2][Math.floor(Math.random()*4)]);playing=true;end=performance.now()+15000;document.body.classList.add('play');$('title').innerHTML='LINE<br>IT UP';$('desc').textContent='Swipe each band or use the arrows to rebuild the SHIFT logo.';$('hint').textContent='Swipe each band';$('tag').textContent='Align the logo';$('play').innerHTML='End race <b>×</b>';update();tick()};
+init().catch(e=>{console.error(e);$('fallback').src='data:image/png;base64,__PNG__';$('fallback').hidden=false;['scene','tools','play','hint','reset'].forEach(id=>$(id).style.display='none');$('desc').textContent='Static render. Open in a browser with WebGL 2 enabled for the interactive model.'});
+</script></html>
+
